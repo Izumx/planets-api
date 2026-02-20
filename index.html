@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Planets</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@100..700&family=Spartan:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        antonio: ['Antonio', 'sans-serif'],
+                        spartan: ['Spartan', 'sans-serif'],
+                    },
+                    colors: {
+                        'dark-bg': '#070724',
+                        'dark-gray': '#38384F',
+                        'light-gray': '#838391',
+                        'mercury': '#DEF4FC',
+                        'venus': '#F7CC7F',
+                        'earth': '#545BFE',
+                        'mars': '#FF6A45',
+                        'jupiter': '#ECAD7A',
+                        'saturn': '#FCCB6B',
+                        'uranus': '#65F0D5',
+                        'neptune': '#497EFA',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-dark-bg text-white font-spartan bg-stars">
+    <header class="flex flex-col md:flex-row justify-between items-center p-6 border-b border-white/20">
+        <div class="text-2xl font-antonio uppercase tracking-tighter mb-4 md:mb-0">The Planets</div>
+        <nav>
+            <ul class="flex gap-6 uppercase text-xs font-bold tracking-widest text-[#838391]">
+                <li class="cursor-pointer hover:text-white transition-colors hover:border-t-4 border-mercury pt-1" onclick="loadPlanet('mercury')">Mercury</li>
+                <li class="cursor-pointer hover:text-white transition-colors hover:border-t-4 border-venus pt-1" onclick="loadPlanet('venus')">Venus</li>
+                <li class="cursor-pointer hover:text-white transition-colors hover:border-t-4 border-earth pt-1" onclick="loadPlanet('earth')">Earth</li>
+                <li class="cursor-pointer hover:text-white transition-colors hover:border-t-4 border-mars pt-1" onclick="loadPlanet('mars')">Mars</li>
+                <li class="cursor-pointer hover:text-white transition-colors hover:border-t-4 border-jupiter pt-1" onclick="loadPlanet('jupiter')">Jupiter</li>
+                <li class="cursor-pointer hover:text-white transition-colors hover:border-t-4 border-saturn pt-1" onclick="loadPlanet('saturn')">Saturn</li>
+                <li class="cursor-pointer hover:text-white transition-colors hover:border-t-4 border-uranus pt-1" onclick="loadPlanet('uranus')">Uranus</li>
+                <li class="cursor-pointer hover:text-white transition-colors hover:border-t-4 border-neptune pt-1" onclick="loadPlanet('neptune')">Neptune</li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="flex justify-center items-center h-[300px] lg:h-[500px]">
+            <div id="planet-visual" class="w-64 h-64 rounded-full bg-gray-500 transition-all duration-500 relative flex items-center justify-center">
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-8 text-center lg:text-left">
+            <div class="flex flex-col gap-6">
+                <h1 id="planet-name" class="text-6xl lg:text-8xl font-antonio uppercase">Earth</h1>
+                <p id="planet-desc" class="text-sm lg:text-base leading-relaxed text-[#838391]">
+                    Third planet from the Sun and the only known planet to harbor life. About 29.2% of Earth's surface is land with remaining 70.8% is covered with water. Earth's distance from the Sun, physical properties and geological history have allowed life to evolve and thrive.
+                </p>
+                <div class="text-[#838391] flex items-center justify-center lg:justify-start gap-2">
+                    <span>Source : </span>
+                    <a id="source-link" href="https://en.wikipedia.org/wiki/Earth" target="_blank" class="underline font-bold flex items-center gap-1">Wikipedia <img src="https://upload.wikimedia.org/wikipedia/commons/7/77/Wikipedia_svg_logo.svg" class="w-3 h-3 invert opacity-50"></a>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-4 font-bold tracking-widest text-[9px] uppercase md:w-full lg:w-80">
+                <button class="bg-[#419EBB] p-3 text-left px-6 border border-white/20 hover:bg-[#38384F] transition-colors flex items-center gap-4">
+                    <span class="opacity-50">01</span> Overview
+                </button>
+                <button class="p-3 text-left px-6 border border-white/20 hover:bg-[#38384F] transition-colors flex items-center gap-4" disabled>
+                    <span class="opacity-50">02</span> Internal Structure
+                </button>
+                <button class="p-3 text-left px-6 border border-white/20 hover:bg-[#38384F] transition-colors flex items-center gap-4" disabled>
+                    <span class="opacity-50">03</span> Surface Geology
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="max-w-6xl mx-auto px-6 pb-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="border border-white/20 p-4 md:p-6 flex flex-row items-center justify-between md:flex-col md:items-start gap-2">
+            <span class="text-[#838391] text-[10px] uppercase font-bold tracking-widest">Rotation Time</span>
+            <span id="rotation" class="font-antonio text-2xl md:text-4xl">0.99 Days</span>
+        </div>
+        <div class="border border-white/20 p-4 md:p-6 flex flex-row items-center justify-between md:flex-col md:items-start gap-2">
+            <span class="text-[#838391] text-[10px] uppercase font-bold tracking-widest">Revolution Time</span>
+            <span id="revolution" class="font-antonio text-2xl md:text-4xl">365.26 Days</span>
+        </div>
+        <div class="border border-white/20 p-4 md:p-6 flex flex-row items-center justify-between md:flex-col md:items-start gap-2">
+            <span class="text-[#838391] text-[10px] uppercase font-bold tracking-widest">Radius</span>
+            <span id="radius" class="font-antonio text-2xl md:text-4xl">6,371 KM</span>
+        </div>
+        <div class="border border-white/20 p-4 md:p-6 flex flex-row items-center justify-between md:flex-col md:items-start gap-2">
+            <span class="text-[#838391] text-[10px] uppercase font-bold tracking-widest">Average Temp.</span>
+            <span id="temperature" class="font-antonio text-2xl md:text-4xl">16°C</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

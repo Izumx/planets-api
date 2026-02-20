@@ -1,0 +1,87 @@
+body {
+    background-color: #070724;
+    background-image: radial-gradient(white, rgba(255, 255, 255, .2) 2px, transparent 40px),
+        radial-gradient(white, rgba(255, 255, 255, .15) 1px, transparent 30px),
+        radial-gradient(white, rgba(255, 255, 255, .1) 2px, transparent 40px);
+    background-size: 550px 550px, 350px 350px, 250px 250px;
+    background-position: 0 0, 40px 60px, 130px 270px;
+
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes float-jupiter {
+    0% {
+        transform: rotate(-20deg) translateY(0px);
+    }
+
+    50% {
+        transform: rotate(-20deg) translateY(-20px);
+    }
+
+    100% {
+        transform: rotate(-20deg) translateY(0px);
+    }
+}
+
+.planet-mercury {
+    background: radial-gradient(circle at 30% 30%, #DEF4FC, #99aab5);
+    box-shadow: 0 0 20px #DEF4FC22;
+    animation: float 6s ease-in-out infinite;
+}
+
+.planet-venus {
+    background: radial-gradient(circle at 30% 30%, #F7CC7F, #c29c5b);
+    box-shadow: 0 0 30px #F7CC7F33;
+    animation: float 7s ease-in-out infinite;
+}
+
+.planet-earth {
+    background: radial-gradient(circle at 30% 30%, #545BFE, #2d328a);
+    box-shadow: 0 0 30px #545BFE33;
+    animation: float 8s ease-in-out infinite;
+}
+
+.planet-mars {
+    background: radial-gradient(circle at 30% 30%, #FF6A45, #a83e23);
+    box-shadow: 0 0 30px #FF6A4533;
+    animation: float 5s ease-in-out infinite;
+}
+
+.planet-jupiter {
+    background: radial-gradient(circle at 30% 30%, #ECAD7A 10%, #c78d5e 20%, #ECAD7A 30%, #c78d5e 40%, #ECAD7A 50%, #c78d5e 60%, #ECAD7A 70%, #c78d5e 80%);
+    box-shadow: 0 0 40px #ECAD7A44;
+    animation: float-jupiter 9s ease-in-out infinite;
+}
+
+.planet-saturn {
+    background: radial-gradient(circle at 30% 30%, #FCCB6B, #c79e4d);
+    position: relative;
+    box-shadow: 0 0 30px #FCCB6B33;
+    animation: float 10s ease-in-out infinite;
+}
+
+.planet-uranus {
+    background: radial-gradient(circle at 30% 30%, #65F0D5, #3ba390);
+    box-shadow: 0 0 30px #65F0D533;
+    animation: float 7s ease-in-out infinite;
+}
+
+.planet-neptune {
+    background: radial-gradient(circle at 30% 30%, #497EFA, #2b4eb5);
+    box-shadow: 0 0 30px #497EFA33;
+    animation: float 8s ease-in-out infinite;
+}

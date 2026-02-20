@@ -1,0 +1,10 @@
+# .gitignore for Planets API
+node_modules/
+.DS_Store
+Thumbs.db
+.env
+.vscode/
+.idea/
+dist/
+build/
+*.log
